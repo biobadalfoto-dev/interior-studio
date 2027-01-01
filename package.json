@@ -1,0 +1,61 @@
+{
+  "name": "interior-studio",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Студия Интерьера — редактор фотографий и рендеров интерьеров",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "check": "tsc --noEmit",
+    "start": "electron .",
+    "package": "npm run check && npm run build && electron-builder --win nsis --x64 --publish never"
+  },
+  "dependencies": {
+    "extract-zip": "2.0.1",
+    "lucide-react": "0.577.0",
+    "onnxruntime-node": "1.31.1",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.3",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
+    "electron": "40.10.2",
+    "electron-builder": "26.15.3",
+    "tailwindcss": "4.3.3",
+    "typescript": "6.0.3",
+    "vite": "8.2.0"
+  },
+  "build": {
+    "appId": "com.interiorstudio.desktop",
+    "productName": "Студия Интерьера",
+    "executableName": "InteriorStudio",
+    "asar": true,
+    "asarUnpack": ["node_modules/onnxruntime-node/**/*"],
+    "directories": { "output": "release", "buildResources": "build" },
+    "files": ["dist/**/*", "desktop/**/*", "package.json"],
+    "extraResources": [{ "from": "build/icon.ico", "to": "icon.ico" }],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico",
+      "artifactName": "InteriorStudio-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Студия Интерьера",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true,
+      "installerLanguages": ["ru_RU"],
+      "language": "1049"
+    }
+  }
+}

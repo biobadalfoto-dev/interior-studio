@@ -1,0 +1,13 @@
+node_modules/
+dist/
+release/
+.npm-cache/
+*.log
+
+# Local secrets and user data
+.env
+.env.*
+!.env.example
+*.gguf
+*.safetensors
+*.onnx
